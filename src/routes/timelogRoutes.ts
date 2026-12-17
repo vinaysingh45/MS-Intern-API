@@ -60,7 +60,8 @@ router.put("/updateTimelog/:id", authVerfiy, async (req: Request, res: Response)
 router.delete("/deleteTimelog/:timelogId", authVerfiy, async (req: Request, res: Response) => {
 	let ApiResponse: IResponse = { code: 200, data: null };
 	try {
-		const deletedTimelog = await TimelogController.deleteTimelog(req.params.timelogId);
+		const timelogId = Array.isArray(req.params.timelogId) ? req.params.timelogId[0] : req.params.timelogId;
+		const deletedTimelog = await TimelogController.deleteTimelog(timelogId);
 		ApiResponse.code = 200;
 		ApiResponse.data = deletedTimelog;
 	} catch (error) {
