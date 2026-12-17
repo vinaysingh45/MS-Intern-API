@@ -4,7 +4,7 @@
 	"author": "",
 	"license": "ISC",
 	"engines": {
-		"node": "20.x"
+		"node": "26.x"
 	},
 	"scripts": {
 		"build": "esbuild src/app.ts --bundle --platform=node --target=node20 --outfile=dist/app.js --loader:.html=text --packages=external",
