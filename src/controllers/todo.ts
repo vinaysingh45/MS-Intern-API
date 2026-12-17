@@ -1,5 +1,13 @@
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
 import { ITodo } from "../types/ITodo";
 import TodoSchema from "../models/todo"
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+const APP_TIMEZONE = process.env.APP_TIMEZONE || "Asia/Kolkata";
 
 export const addTodo = async (payload: ITodo) => {
     const { description, date, status, userId } = payload
@@ -55,11 +63,12 @@ export const deleteTodo = async (payload: ITodo) => {
 
 export const getTodos = async (payload: ITodo) => {
     const { userId } = payload
+    const startOfToday = dayjs().tz(APP_TIMEZONE).startOf("day").toDate();
     const todos = await TodoSchema.find({
         $or: [
             {
                 userId: userId,
-                updatedAt: { $gte: new Date().setHours(0, 0, 0, 0) },
+                updatedAt: { $gte: startOfToday },
             },
             { userId: userId, status: "inProgress" },
         ],
