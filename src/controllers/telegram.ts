@@ -42,7 +42,7 @@ const findUserAndSession = async (userId: string) => {
 };
 
 export const loginController = async (payload: ILogin) => {
-  const { phone } = payload?.telegram;
+  const phone = payload?.telegram?.phone;
   const { userId } = payload;
 
   if (!phone) {
@@ -173,8 +173,10 @@ export const logout = async (
     const client = await createClient(sessionString);
     await telegramLogout(client);
 
-    user.telegram.session_id = "";
-    user.telegram.telegramData = undefined;
+    if (user.telegram) {
+      user.telegram.session_id = "";
+      user.telegram.telegramData = undefined;
+    }
     await user.save();
     return { message: "Logged out successfully" };
   } catch (error) {
@@ -204,15 +206,17 @@ export const validateAndClearSession = async (payload: { userId: string }) => {
     try {
       sessionString = decrypt(user.telegram?.session_id ?? "");
     } catch (error) {
-      user.telegram.session_id = "";
-      user.telegram.telegramData = undefined;
-      await user.save();
+      if (user.telegram) {
+        user.telegram.session_id = "";
+        user.telegram.telegramData = undefined;
+        await user.save();
+      }
       throw new Error(
         "Session decryption failed. The session might be tampered or unavailable."
       );
     }
     const isValid = await validateTelegramSession(sessionString);
-    if (!isValid) {
+    if (!isValid && user.telegram) {
       user.telegram.session_id = "";
       user.telegram.telegramData = undefined;
       await user.save();

@@ -51,7 +51,7 @@ router.delete("/progressReport/:reportId", authVerfiy, async (req: Request, res:
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      reportId: req.params.reportId,
+      reportId: req.params.reportId as string,
     };
     ApiResponse.data = await progressReportController.deleteProgressReport(payload);
   } catch (error) {
@@ -80,7 +80,7 @@ router.get("/progressReport/:reportId", authVerfiy, async (req: Request, res: Re
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      reportId: req.params.reportId,
+      reportId: req.params.reportId as string,
     };
     ApiResponse.data = await progressReportController.getProgressReport(payload);
   } catch (error) {
@@ -109,7 +109,7 @@ router.delete("/progressReport/tasks/:taskId", authVerfiy, async (req: Request, 
   try {
     const payload = {
       reportId: req.query.reportId as string,
-      taskId: req.params.taskId,
+      taskId: req.params.taskId as string,
     };
     ApiResponse.data = await progressReportController.deleteTaskFromProgressReport(payload);
   } catch (error) {
@@ -152,7 +152,7 @@ router.get("/progressReport/punctuality/:reportId", authVerfiy, verifyAdmin, asy
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      reportId: req.params.reportId,
+      reportId: req.params.reportId as string,
     };
     ApiResponse.data = await progressReportController.evaluatePunctuality(payload);
   } catch (error) {
@@ -166,7 +166,7 @@ router.get("/progressReport/regularity/:reportId", authVerfiy, verifyAdmin, asyn
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      reportId: req.params.reportId,
+      reportId: req.params.reportId as string,
     };
     ApiResponse.data = await progressReportController.addRegularity(payload);
   } catch (error) {

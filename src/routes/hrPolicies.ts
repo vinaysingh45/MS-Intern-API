@@ -51,7 +51,7 @@ router.delete("/policy/:id", authVerfiy, verifyAdmin, async (req: Request, res: 
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      policyId: req.params.id,
+      policyId: req.params.id as string,
     };
     ApiResponse.data = await policyController.deletePolicy(payload);
   } catch (error: any) {

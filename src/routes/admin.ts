@@ -20,7 +20,7 @@ router.get("/getInterns/:mentorId", authVerfiy, verifyAdmin, async (req: Request
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      mentorId: req.params.mentorId,
+      mentorId: req.params.mentorId as string,
     };
     ApiResponse.data = await AdminController.getInternsByMentorId(payload);
   } catch (error) {
@@ -34,7 +34,7 @@ router.get("/getInternReport/:internId", authVerfiy, verifyAdmin, async (req: Re
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      internId: req.params.internId,
+      internId: req.params.internId as string,
     };
     ApiResponse.data = await AdminController.getInternReport(payload);
   } catch (error) {
@@ -61,7 +61,7 @@ router.get("/internState/:internId", authVerfiy, async (req: Request, res: Respo
   let ApiResponse: IResponse = { code: 200, data: null };
   try {
     const payload = {
-      internId: req.params.internId,
+      internId: req.params.internId as string,
     };  
     ApiResponse.data = await AdminController.changeStatus(payload);
   } catch (error) {
