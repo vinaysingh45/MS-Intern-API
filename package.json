@@ -1,0 +1,44 @@
+{
+	"name": "ms-intern-api",
+	"version": "1.0.0",
+	"author": "",
+	"license": "ISC",
+	"engines": {
+		"node": "20.x"
+	},
+	"scripts": {
+		"build": "esbuild src/app.ts --bundle --platform=node --target=node20 --outfile=dist/app.js --loader:.html=text --packages=external",
+		"start": "node dist/app.js",
+		"dev": "npm run build && npm run start",
+		"watch": "nodemon --ext ts,html --exec \"npm run build && npm run start\""
+	},
+	"dependencies": {
+		"@google/generative-ai": "^0.22.0",
+		"@types/bcrypt": "^5.0.2",
+		"@types/cookie-parser": "^1.4.8",
+		"@types/jsonwebtoken": "^9.0.7",
+		"axios": "^1.7.9",
+		"bcrypt": "^5.1.1",
+		"cookie-parser": "^1.4.7",
+		"dayjs": "^1.11.13",
+		"express": "^4.21.1",
+		"googleapis": "^144.0.0",
+		"jsonwebtoken": "^9.0.2",
+		"telegram": "2.26.8",
+		"ts-node": "^10.9.2"
+	},
+	"devDependencies": {
+		"@types/cors": "^2.8.17",
+		"@types/express": "^5.0.0",
+		"@types/mongoose": "^5.11.97",
+		"@types/morgan": "^1.9.9",
+		"@types/node": "^22.10.0",
+		"cors": "^2.8.5",
+		"dotenv": "^16.4.5",
+		"esbuild": "^0.24.0",
+		"mongoose": "^8.8.3",
+		"morgan": "^1.10.0",
+		"nodemon": "^3.1.7",
+		"typescript": "^5.7.2"
+	}
+}
