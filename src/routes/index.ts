@@ -1,4 +1,5 @@
 import { Application, Request, Response, Router } from "express";
+import mongoose from "mongoose";
 import auth from "./auth";
 import telgramRoutes from "./telgramRoutes";
 import timelogRoutes from "./timelogRoutes";
@@ -21,6 +22,13 @@ const registerRoutes = (app: Application) => {
   router.use(summary);
   router.use(progressReport);
   router.use(admin);
+  router.get("/health", (req: Request, res: Response) => {
+    res.status(200).json({
+      status: "ok",
+      db: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+      timestamp: new Date().toISOString(),
+    });
+  });
   router.use("/*", (req: Request, res: Response) => {
     res.status(404).send("Not found");
   });
